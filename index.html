@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mythic Archive — A Storytelling Book Experience</title>
+<meta name="description" content="Enter the Mythic Archive, a digital library where stories are lived through scroll, not just read." />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<nav id="navbar" aria-label="Primary">
+  <div class="brand"><span class="rune" aria-hidden="true">✧</span> Mythic Archive</div>
+  <div class="nav-controls">
+    <button class="text-btn" id="reduce-motion-toggle" aria-pressed="false">Reduce motion</button>
+    <button class="icon-btn" id="theme-toggle" aria-label="Toggle day and night theme">🌙</button>
+  </div>
+</nav>
+
+<main id="main-content">
+
+  <!-- ============ LANDING ============ -->
+  <section id="landing" aria-label="Welcome">
+    <div class="dream-veil" aria-hidden="true"></div>
+    <div id="orb-field" aria-hidden="true"></div>
+    <div class="landing-content">
+      <p class="eyebrow" id="eyebrow">A DIGITAL LIBRARY, LIVED NOT JUST READ</p>
+      <div class="floating-book" id="floating-book" aria-hidden="true">
+        <svg viewBox="0 0 150 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="130" height="170" rx="6" fill="var(--lavender)" stroke="var(--gold)" stroke-width="2"/>
+          <rect x="10" y="10" width="18" height="170" rx="4" fill="rgba(0,0,0,.12)"/>
+          <line x1="75" y1="35" x2="75" y2="155" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="75" cy="95" r="16" fill="none" stroke="var(--gold)" stroke-width="2"/>
+          <path d="M75 83 L79 93 L90 93 L81 100 L84 111 L75 104 L66 111 L69 100 L60 93 L71 93 Z" fill="var(--gold)"/>
+        </svg>
+      </div>
+      <h1 class="site-title" id="site-title">Mythic Archive</h1>
+      <p class="site-tagline" id="site-tagline">Choose a book from the shelf, and step inside the story — scene by scene, scroll by scroll.</p>
+      <button class="cta-primary" id="start-reading">Begin Your Journey</button>
+    </div>
+    <div class="scroll-cue" id="scroll-cue">Scroll to the shelf<span class="chevron" aria-hidden="true">⌄</span></div>
+  </section>
+
+  <!-- ============ BOOKSHELF ============ -->
+  <section id="bookshelf" aria-label="Choose a book">
+    <div class="section-heading">
+      <span class="eyebrow-static">THE SHELF</span>
+      <h2>Three Spines, Three Worlds</h2>
+      <p>Hover a cover to feel its weight. Choose one to open it in full.</p>
+    </div>
+    <div class="shelf-grid" id="shelf-grid" role="list">
+      <!-- book cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- ============ BOOK OPENING OVERLAY ============ -->
+  <div id="book-opening" role="dialog" aria-modal="true" aria-label="Opening the book" aria-hidden="true">
+    <div class="opening-stage">
+      <div class="opening-book" id="opening-book">
+        <div class="page-leaf" style="z-index:1;"></div>
+        <div class="page-leaf" style="z-index:2;" id="leaf-1"></div>
+        <div class="opening-cover" id="opening-cover" style="z-index:3; background:var(--lavender);">
+          <h3 id="opening-title">Title</h3>
+          <span class="author" id="opening-author">Author</span>
+        </div>
+      </div>
+    </div>
+    <button class="skip-intro" id="skip-intro">Skip intro</button>
+  </div>
+
+  <!-- ============ STORY ============ -->
+  <section id="story" aria-label="The story">
+    <div class="chapter-rail" id="chapter-rail" role="tablist" aria-label="Chapters"></div>
+    <div class="progress-dial" aria-label="Reading progress">
+      <svg viewBox="0 0 100 100">
+        <circle class="ring-bg" cx="50" cy="50" r="42"></circle>
+        <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"></circle>
+      </svg>
+      <div class="dial-readout"><strong id="progress-pct">0%</strong><span>READ</span></div>
+    </div>
+    <div id="scenes-container"></div>
+  </section>
+
+</main>
+
+<footer>MYTHIC ARCHIVE — A STORYTELLING BOOK EXPERIENCE — BUILT WITH GSAP · SCROLLTRIGGER · HOWLER</footer>
+
+<div id="achievement-popup" role="status" aria-live="polite">
+  <span class="ach-icon" aria-hidden="true">🏆</span>
+  <div>
+    <div class="ach-title">Achievement Unlocked</div>
+    <div class="ach-text" id="ach-text">Chapter complete</div>
+  </div>
+</div>
+
+<div id="audio-controls">
+  <button class="icon-btn" id="audio-toggle" aria-pressed="false" aria-label="Toggle ambient soundscape">🔈</button>
+  <span id="audio-label">Ambient audio off</span>
+</div>
+
+<div id="dialogue-live" class="visually-hidden" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
